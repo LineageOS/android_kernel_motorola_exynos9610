@@ -50,7 +50,6 @@
 #include <linux/syscalls.h>
 #include <linux/completion.h>
 #include <linux/uuid.h>
-#include <linux/freezer.h>
 #include <crypto/chacha.h>
 
 #include <asm/processor.h>
