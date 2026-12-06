@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beee0336_29328305",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 35850
+      },
+      "writtenOn": "2026-12-06T13:26:04Z",
+      "side": 1,
+      "message": "Perhaps take a look at this\nhttps://github.com/LineageOS/android_kernel_samsung_universal9830/commit/159583bae27cf0e4bab2c5f74b28414475c30f0e",
+      "revId": "79d2210f998c447befb1f5ea957242660b8aff12",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
