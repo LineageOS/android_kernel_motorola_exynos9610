@@ -1732,6 +1732,17 @@ static void dqe_color_transform_night_light(int in[16], int out[16])
 			out[kk * 4 + jj] = (inverse_i[kk * 4] * in[jj] + inverse_i[kk * 4 + 1] * in[jj + 4] + inverse_i[kk * 4 + 2] * in[jj + 8] + inverse_i[kk * 4 + 3] * in[jj + 12]) >> 16;
 }
 
+static bool dqe_color_transform_is_diagonal(const int matrix[16])
+{
+	int i;
+
+	for (i = 0; i < 16; i++)
+		if (i % 5 && matrix[i])
+			return false;
+
+	return true;
+}
+
 int decon_dqe_set_color_transform(struct decon_color_transform_info *transform)
 {
 	int ret = 0;
@@ -1751,7 +1762,13 @@ int decon_dqe_set_color_transform(struct decon_color_transform_info *transform)
 		goto err;
 	}
 
-	if (transform->matrix[0] != 65536/*transform->hint*/) {
+	/*
+	 * A non-diagonal matrix is assumed to carry the boosted saturation
+	 * matrix, which is undone here and applied through the CGC/HSC LUTs
+	 * instead. A diagonal matrix (e.g. extra dim, or night light in a
+	 * non-boosted color mode) can be applied directly by the gamma LUT.
+	 */
+	if (!dqe_color_transform_is_diagonal(transform->matrix)) {
 		for (i = 0; i < 16; i++)
 			input[i] = temp[i] = transform->matrix[i];
 
