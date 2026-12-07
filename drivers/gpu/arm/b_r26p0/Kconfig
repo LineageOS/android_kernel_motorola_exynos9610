@@ -24,6 +24,7 @@ menuconfig MALI_MIDGARD
 	tristate "Mali Midgard series support"
 	select GPU_TRACEPOINTS if ANDROID
 	select DMA_SHARED_BUFFER
+	select TRACE_GPU_MEM
 	default n
 	help
 	  Enable this option to build support for a ARM Mali Midgard GPU.
