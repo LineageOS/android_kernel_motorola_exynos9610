@@ -316,6 +316,10 @@ static ssize_t decon_show_vsync(struct device *dev,
 		struct device_attribute *attr, char *buf)
 {
 	struct decon_device *decon = dev_get_drvdata(dev);
+	if (decon->lcd_info && decon->lcd_info->fps)
+		return scnprintf(buf, PAGE_SIZE, "%llu %u\n",
+				ktime_to_ns(decon->vsync.timestamp),
+				decon->lcd_info->fps);
 	return scnprintf(buf, PAGE_SIZE, "%llu\n",
 			ktime_to_ns(decon->vsync.timestamp));
 }
